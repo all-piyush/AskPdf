@@ -4,8 +4,8 @@ const jwt=require('jsonwebtoken');
 require("dotenv").config();
 exports.signup=async(req,res)=>{
     try{
-        const{name,email,password,phone}=req.body;
-        console.log(name,email,password,phone);
+        const{name,email,password}=req.body;
+        console.log(name,email,password);
         const exist=await user.findOne({email});
         if(exist){
             return res.status(400).json({
@@ -14,7 +14,7 @@ exports.signup=async(req,res)=>{
             })
         }
         let hashedpass=await bcrypt.hash(password,10);
-        const newuser=await user.create({name,email,password:hashedpass,phone});
+        const newuser=await user.create({name,email,password:hashedpass});
         const options={expires:new Date(Date.now()+24*60*60*1000),httpOnly:true,
         sameSite:process.env.NODE_ENV==='production'?"None":"Lax",secure:process.env.NODE_ENV==='production'};
         const payload={email:newuser.email,id:newuser._id,name:newuser.name};

@@ -52,7 +52,7 @@ const Auth = ({ setloggedin, setuser }) => {
 
       console.log("Success:", data);
 
-      if (isLogin) {
+      if (response.ok) {
         setuser(data.user);
         setloggedin(true);
         toast.success("Login successful!");
